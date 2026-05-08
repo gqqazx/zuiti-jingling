@@ -1,26 +1,395 @@
 @import "tailwindcss";
 
+/**
+ * 设计令牌（界面主题规格 + UI设计规范）
+ * --palette-*：原始色值；--color-* / --style-*：语义别名（文档口径）。
+ * Tailwind @theme 仅引用 --palette-*，避免 var() 自引用。
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ===== Palette（原始值）===== */
+  --palette-primary: #b5838d;
+  --palette-primary-light: #d4a8b0;
+  --palette-primary-dark: #8e5a66;
+
+  --palette-bg-primary: #fffaf5;
+  --palette-bg-secondary: #ffffff;
+
+  --palette-text-primary: #3d3544;
+  --palette-text-secondary: #64748b;
+  --palette-text-muted: #94a3b8;
+  --palette-text-placeholder: #b2bec3;
+
+  --palette-aggressive: #ef4444;
+  --palette-sarcastic: #8b5cf6;
+  --palette-emotional: #f59e0b;
+  --palette-tactful: #ec4899;
+  --palette-direct: #3b82f6;
+
+  --palette-success: #6bcb77;
+  --palette-error: #ef4444;
+  --palette-warning: #f59e0b;
+  --palette-info: #2563eb;
+
+  --palette-border: #e2e8f0;
+  --palette-border-light: #f1f5f9;
+  --palette-disabled-bg: #cbd5e1;
+
+  /* ===== 语义色 · UI 附录 ===== */
+  --color-primary: var(--palette-primary);
+  --color-primary-light: var(--palette-primary-light);
+  --color-primary-dark: var(--palette-primary-dark);
+
+  --color-bg-primary: var(--palette-bg-primary);
+  --color-bg-secondary: var(--palette-bg-secondary);
+
+  --color-text-primary: var(--palette-text-primary);
+  --color-text-secondary: var(--palette-text-secondary);
+  --color-text-muted: var(--palette-text-muted);
+  --color-text-placeholder: var(--palette-text-placeholder);
+
+  --color-aggressive: var(--palette-aggressive);
+  --color-sarcastic: var(--palette-sarcastic);
+  --color-emotional: var(--palette-emotional);
+  --color-tactful: var(--palette-tactful);
+  --color-direct: var(--palette-direct);
+
+  /* ===== 界面主题规格 · 风格别名 ===== */
+  --style-aggressive: var(--palette-aggressive);
+  --style-passive-aggressive: var(--palette-sarcastic);
+  --style-emotional-quotient: var(--palette-emotional);
+  --style-tactful: var(--palette-tactful);
+  --style-direct: var(--palette-direct);
+
+  --user-bubble: var(--palette-primary);
+  --bot-bubble: #ffffff;
+  --bot-bubble-text: var(--palette-text-primary);
+
+  --color-success: var(--palette-success);
+  --color-error: var(--palette-error);
+  --color-warning: var(--palette-warning);
+  --color-info: var(--palette-info);
+
+  --color-border: var(--palette-border);
+  --color-border-light: var(--palette-border-light);
+  --color-disabled-bg: var(--palette-disabled-bg);
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-chip-bg: #f8f8f8;
+
+  /* ===== 间距（4px 基数）===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --component-padding-sm: var(--space-2);
+  --component-padding-md: var(--space-4);
+  --component-padding-lg: var(--space-6);
+  --element-gap-xs: var(--space-1);
+  --element-gap-sm: var(--space-2);
+  --element-gap-md: var(--space-3);
+  --element-gap-lg: var(--space-4);
+  --section-gap-sm: var(--space-6);
+  --section-gap-md: var(--space-8);
+  --section-gap-lg: var(--space-12);
+
+  /* ===== 圆角（6 级）===== */
+  --dim-radius-sm: 4px;
+  --dim-radius-md: 8px;
+  --dim-radius-lg: 12px;
+  --dim-radius-xl: 16px;
+  --dim-radius-2xl: 24px;
+  --dim-radius-full: 9999px;
+
+  --radius-sm: var(--dim-radius-sm);
+  --radius-md: var(--dim-radius-md);
+  --radius-lg: var(--dim-radius-lg);
+  --radius-xl: var(--dim-radius-xl);
+  --radius-2xl: var(--dim-radius-2xl);
+  --radius-full: var(--dim-radius-full);
+
+  /* ===== 阴影 · 三级层级 ===== */
+  --shadow-token-level-1: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-token-level-2: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-token-level-3: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+
+  --shadow-token-primary-light: 0 4px 12px rgba(181, 131, 141, 0.28);
+  --shadow-token-primary-medium: 0 6px 16px rgba(181, 131, 141, 0.38);
+  --shadow-token-primary-heavy: 0 8px 24px rgba(181, 131, 141, 0.48);
+
+  --shadow-token-aggressive: 0 4px 12px rgba(239, 68, 68, 0.3);
+  --shadow-token-sarcastic: 0 4px 12px rgba(139, 92, 246, 0.3);
+  --shadow-token-emotional: 0 4px 12px rgba(245, 158, 11, 0.3);
+  --shadow-token-tactful: 0 4px 12px rgba(236, 72, 153, 0.3);
+  --shadow-token-direct: 0 4px 12px rgba(59, 130, 246, 0.3);
+
+  --shadow-level-1: var(--shadow-token-level-1);
+  --shadow-level-2: var(--shadow-token-level-2);
+  --shadow-level-3: var(--shadow-token-level-3);
+
+  --shadow-primary-light: var(--shadow-token-primary-light);
+  --shadow-primary-medium: var(--shadow-token-primary-medium);
+  --shadow-primary-heavy: var(--shadow-token-primary-heavy);
+
+  --shadow-aggressive: var(--shadow-token-aggressive);
+  --shadow-sarcastic: var(--shadow-token-sarcastic);
+  --shadow-emotional: var(--shadow-token-emotional);
+  --shadow-tactful: var(--shadow-token-tactful);
+  --shadow-direct: var(--shadow-token-direct);
+
+  /* ===== Z-Index ===== */
+  --z-base: 0;
+  --z-content: 1;
+  --z-card: 10;
+  --z-dropdown: 100;
+  --z-sticky: 300;
+  --z-modal-backdrop: 500;
+  --z-modal: 600;
+  --z-toast: 800;
+  --z-tooltip: 950;
+  --z-overlay: 1000;
+  --z-loading: 1200;
+
+  /* ===== 字体令牌 ===== */
+  --font-stack-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-stack-mono: "SF Mono", "Fira Code", monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  --text-4xl: 30px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+
+  /* 页面底层渐变（随 data-ui-theme 切换） */
+  --app-bg-gradient: linear-gradient(180deg, #fff5f2 0%, #ffffff 65%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-primary: var(--palette-primary);
+  --color-primary-light: var(--palette-primary-light);
+  --color-primary-dark: var(--palette-primary-dark);
+
+  --color-bg-primary: var(--palette-bg-primary);
+  --color-bg-secondary: var(--palette-bg-secondary);
+
+  --color-text-primary: var(--palette-text-primary);
+  --color-text-secondary: var(--palette-text-secondary);
+  --color-text-muted: var(--palette-text-muted);
+  --color-text-placeholder: var(--palette-text-placeholder);
+
+  --color-aggressive: var(--palette-aggressive);
+  --color-sarcastic: var(--palette-sarcastic);
+  --color-emotional: var(--palette-emotional);
+  --color-tactful: var(--palette-tactful);
+  --color-direct: var(--palette-direct);
+
+  --color-success: var(--palette-success);
+  --color-error: var(--palette-error);
+  --color-warning: var(--palette-warning);
+  --color-info: var(--palette-info);
+
+  --color-border: var(--palette-border);
+  --color-border-light: var(--palette-border-light);
+
+  --radius-sm: var(--dim-radius-sm);
+  --radius-md: var(--dim-radius-md);
+  --radius-lg: var(--dim-radius-lg);
+  --radius-xl: var(--dim-radius-xl);
+  --radius-2xl: var(--dim-radius-2xl);
+  --radius-full: var(--dim-radius-full);
+
+  --shadow-level-1: var(--shadow-token-level-1);
+  --shadow-level-2: var(--shadow-token-level-2);
+  --shadow-level-3: var(--shadow-token-level-3);
+  --shadow-primary-light: var(--shadow-token-primary-light);
+  --shadow-primary-medium: var(--shadow-token-primary-medium);
+  --shadow-primary-heavy: var(--shadow-token-primary-heavy);
+  --shadow-aggressive: var(--shadow-token-aggressive);
+  --shadow-sarcastic: var(--shadow-token-sarcastic);
+  --shadow-emotional: var(--shadow-token-emotional);
+  --shadow-tactful: var(--shadow-token-tactful);
+  --shadow-direct: var(--shadow-token-direct);
+
+  --spacing-space-1: var(--space-1);
+  --spacing-space-2: var(--space-2);
+  --spacing-space-3: var(--space-3);
+  --spacing-space-4: var(--space-4);
+  --spacing-space-5: var(--space-5);
+  --spacing-space-6: var(--space-6);
+  --spacing-space-8: var(--space-8);
+  --spacing-space-10: var(--space-10);
+  --spacing-space-12: var(--space-12);
+  --spacing-space-16: var(--space-16);
+
+  --animate-firefly-float: firefly-float 3s ease-in-out infinite;
+  --animate-magic-ripple: magic-ripple 500ms ease-out forwards;
+
+  --font-sans: var(--font-stack-sans);
+  --font-mono: var(--font-stack-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes firefly-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(10px, -15px) scale(1.2);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-5px, -20px) scale(0.9);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(15px, -10px) scale(1.1);
+    opacity: 0.8;
   }
 }
 
+@keyframes magic-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(24);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .theme-transition-out,
+  .theme-transition-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+@keyframes dissolve-to-light {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.8) rotate(5deg);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(15deg);
+    filter: blur(20px);
+  }
+}
+
+@keyframes light-to-form {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-15deg);
+    filter: blur(20px);
+  }
+  60% {
+    opacity: 0.85;
+    transform: scale(1.06) rotate(3deg);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.theme-transition-out {
+  animation: dissolve-to-light 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transform-origin: 50% 42%;
+}
+
+.theme-transition-in {
+  animation: light-to-form 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: 50% 42%;
+}
+
+/* ===== 界面主题：全局令牌覆盖（界面主题规格 · 主题 2 / 3）===== */
+
+html[data-ui-theme="sticky"] {
+  --palette-bg-primary: #c4a882;
+  --palette-bg-secondary: #fffdf6;
+  --palette-text-primary: #3d3544;
+  --palette-text-secondary: #5c534c;
+  --palette-text-muted: #7a726a;
+  --palette-text-placeholder: #9a9288;
+  --palette-border: #a89478;
+  --palette-border-light: #e5dac8;
+  --app-bg-gradient: linear-gradient(180deg, #d4c9b4 0%, #c4a882 50%, #b6996f 100%);
+  --shadow-token-level-1: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-token-level-2: 0 4px 8px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-token-level-3: 0 12px 24px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+
+html[data-ui-theme="mail"] {
+  --palette-bg-primary: #16213e;
+  --palette-bg-secondary: #1f2f4a;
+  --palette-text-primary: #f1f5f9;
+  --palette-text-secondary: #94a3b8;
+  --palette-text-muted: #7c8ca3;
+  --palette-text-placeholder: #64748b;
+  --palette-border: rgba(255, 255, 255, 0.14);
+  --palette-border-light: rgba(255, 255, 255, 0.08);
+  --palette-neutral-100: rgba(255, 255, 255, 0.06);
+  --color-chip-bg: rgba(255, 255, 255, 0.07);
+  --app-bg-gradient: linear-gradient(180deg, #1a1a2e 0%, #16213e 48%, #0f3460 100%);
+  --shadow-token-level-1: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-token-level-2: 0 6px 12px rgba(0, 0, 0, 0.38), 0 2px 4px rgba(0, 0, 0, 0.26);
+  --shadow-token-level-3: 0 14px 28px rgba(0, 0, 0, 0.45), 0 6px 12px rgba(0, 0, 0, 0.32);
+}
+
+html[data-ui-theme="chat"] {
+  --app-bg-gradient: linear-gradient(180deg, #fff5f2 0%, #ffffff 65%);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-primary);
+  background-image: var(--app-bg-gradient);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
 }
